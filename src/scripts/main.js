@@ -13,6 +13,21 @@ const ML_FORMS = {
   "newsletter":      "TODO_FORM_ID_NEWSLETTER"       // group: newsletter
 };
 
+/* ---------- Stripe checkout ----------
+   Live Payment Links go here; while a value is empty the button keeps its
+   legacy Stan href. Sandbox links are already built in the Stripe account
+   (test mode — cannot take real payments until business verification):
+     first-signal:   https://buy.stripe.com/test_5kQdRb5E86qe9iNesQ5gc04
+     held:           https://buy.stripe.com/test_8x2cN78QkdSGbqVgAY5gc05
+     story-medicine: https://buy.stripe.com/test_6oU4gBeaE6qegLfacA5gc06
+   After verifying the business in Stripe, recreate each link in live mode,
+   paste the live URLs below, rebuild, push. */
+const STRIPE_CHECKOUT = {
+  "first-signal":   "",
+  "held":           "",
+  "story-medicine": ""
+};
+
 /* ---------- analytics helper (Umami; no-ops if not installed) ---------- */
 function track(event, props) {
   if (window.umami && typeof window.umami.track === "function") {
@@ -29,6 +44,17 @@ if (toggle) {
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
   });
 }
+
+/* ---------- swap checkout buttons to Stripe when links are configured ---------- */
+document.querySelectorAll("[data-checkout]").forEach((el) => {
+  const url = STRIPE_CHECKOUT[el.dataset.checkout];
+  if (url) {
+    el.href = url;
+    el.addEventListener("click", () => {
+      track("outbound_stripe", { product: el.dataset.checkout, page: location.pathname });
+    });
+  }
+});
 
 /* ---------- primary CTA + outbound Stan tracking ---------- */
 document.querySelectorAll("[data-cta]").forEach((el) => {
