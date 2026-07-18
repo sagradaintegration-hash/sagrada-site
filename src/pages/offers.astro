@@ -1,0 +1,286 @@
+---
+import Base from '../layouts/Base.astro';
+import { Picture } from 'astro:assets';
+
+import foggyForest from '../assets/img/threshold-foggy-forest.jpg';
+import textureElement from '../assets/img/texture-element.png';
+import handsHoldingWater from '../assets/img/hands-holding-water-golden.png';
+import texturedWater from '../assets/img/textured-water-golden.png';
+
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "OfferCatalog",
+      "name": "SAGRADA Integration — The Work",
+      "url": "https://sagradaintegration.com/offers",
+      "provider": { "@id": "https://sagradaintegration.com/#org" },
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "name": "Sage — daily somatic practice app",
+          "description": "Body-based check-in, guided practice library, a regulated companion between sessions. In development; waitlist open.",
+          "url": "https://sagradaintegration.com/sage"
+        },
+        {
+          "@type": "Offer",
+          "name": "The First Signal — 90-minute nervous system mapping session",
+          "price": "97",
+          "priceCurrency": "USD",
+          "description": "One live one-to-one session mapping baseline state, dominant survival pattern, and the lineage thread underneath. Written map delivered.",
+          "url": "https://sagradaintegration.com/offers#first-signal"
+        },
+        {
+          "@type": "Offer",
+          "name": "Held — somatic integration workbook + group calls",
+          "price": "150",
+          "priceCurrency": "USD",
+          "description": "Self-paced workbook on the Story Medicine framework, plus group calls to work it live.",
+          "url": "https://sagradaintegration.com/offers#held"
+        },
+        {
+          "@type": "Offer",
+          "name": "In Connection — one-to-one relational container",
+          "description": "For the pattern that only fires in closeness. Inquiry-based.",
+          "url": "https://sagradaintegration.com/offers#in-connection"
+        },
+        {
+          "@type": "Offer",
+          "name": "Story Medicine™ — flagship one-to-one container",
+          "description": "Somatic coaching for the gap between understanding and embodiment. Price: $750.",
+          "url": "https://sagradaintegration.com/story-medicine"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where should I start with SAGRADA Integration?",
+          "acceptedAnswer": { "@type": "Answer", "text": "If you want daily, low-commitment contact with the work, start with Sage (app waitlist). If you want the work in your hands, start with Held ($150, workbook plus group calls). If you're ready to work one-to-one, start with The First Signal — a $97, 90-minute session that maps what your body is actually running — and continue into Story Medicine™, the flagship container, if it's a fit." }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the difference between Sage and Story Medicine?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sage is the low-commitment entry point: a daily somatic practice app for the days between sessions. Story Medicine™ is the high-commitment flagship: a one-to-one somatic coaching container working at the nervous system level. Sage keeps the work compounding daily; Story Medicine is where the pattern gets worked directly." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you work with clients remotely?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes — all sessions are one-to-one and virtual, worldwide." }
+        }
+      ]
+    }
+  ]
+});
+---
+<Base
+  title="The Work: Sage, The First Signal, Held, In Connection, Story Medicine™ | SAGRADA"
+  description="One body of work, five doors in — from a daily practice app to the flagship Story Medicine™ container. Begin where you are."
+  schema={schema}
+>
+<main>
+
+  <!-- HERO — the threshold: a path into fog -->
+  <section class="hero hero-mid s-media scrim-fog">
+    <div class="media breath">
+      <Picture
+        src={foggyForest} width={1280} quality={60}
+        widths={[768, 1280]}
+        sizes="100vw"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        alt="A path into a misty forest between towering trees — the threshold"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="wrap">
+      <span class="kicker reveal">The Work</span>
+      <h1 class="reveal">One body of work.<br />Five doors in.</h1>
+      <p class="sub reveal">Every entry point leads to the same place: a self that no longer needs to be managed. The only question is how much contact you want, and where the pattern runs hardest.</p>
+    </div>
+  </section>
+
+  <!-- ENTRY-POINT CHOOSER — full-width threshold moment -->
+  <section class="s-media chooser-section">
+    <div class="media">
+      <Picture
+        src={textureElement} width={1280} quality={60}
+        widths={[768, 1280]}
+        sizes="100vw"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        alt="Ember-lit smoke rising through darkness"
+        loading="lazy"
+      />
+    </div>
+    <div class="wrap chooser">
+      <span class="kicker">Not sure where to start?</span>
+      <div class="chooser-q active">
+        <h2 class="chooser-title">Where does the pattern run hardest?</h2>
+        <div class="mt-2">
+          <button class="btn btn-ghost" data-answer="mode:daily">In my daily state — I need regular contact with practice</button>
+          <button class="btn btn-ghost" data-answer="mode:relational">In closeness — it fires with the people I love</button>
+          <button class="btn btn-ghost" data-answer="mode:self">In me — it runs no matter the context</button>
+        </div>
+      </div>
+      <div class="chooser-q">
+        <h2 class="chooser-title">And how ready are you to work one-to-one?</h2>
+        <div class="mt-2">
+          <button class="btn btn-ghost" data-answer="depth:ready">Ready now — I want the full container</button>
+          <button class="btn btn-ghost" data-answer="depth:first">I want one concrete session first</button>
+        </div>
+      </div>
+      <div class="chooser-result" data-offer="sage">
+        <h3 class="mt-2">Start with Sage.</h3>
+        <p>Daily contact, low commitment, in your pocket.</p>
+        <a class="btn btn-fire mt-1" href="/sage" data-cta="chooser_sage">Join the Waitlist</a>
+      </div>
+      <div class="chooser-result" data-offer="in-connection">
+        <h3 class="mt-2">Start with In Connection.</h3>
+        <p>The pattern that only fires in closeness gets worked in closeness.</p>
+        <a class="btn btn-fire mt-1" href="#in-connection" data-cta="chooser_in_connection">See In Connection</a>
+      </div>
+      <div class="chooser-result" data-offer="first-signal">
+        <h3 class="mt-2">Start with The First Signal.</h3>
+        <p>One session. One map. You leave knowing what your body is actually running.</p>
+        <a class="btn btn-fire mt-1" href="#first-signal" data-cta="chooser_first_signal">See The First Signal</a>
+      </div>
+      <div class="chooser-result" data-offer="story-medicine">
+        <h3 class="mt-2">Go straight to Story Medicine™.</h3>
+        <p>The flagship container. Eight weeks, one-on-one, at the level where the pattern actually lives.</p>
+        <a class="btn btn-fire mt-1" href="/story-medicine" data-cta="chooser_story_medicine">Explore Story Medicine™</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAGE -->
+  <section id="sage" class="s-jade">
+    <div class="wrap narrow">
+      <span class="kicker reveal">Daily Practice · App</span>
+      <h2 class="reveal">Sage</h2>
+      <p class="mt-2 reveal">A daily somatic practice in your pocket — a body-based check-in, a library of guided practices, and a regulated companion for the days between sessions.</p>
+      <p class="reveal">Sage is the entry point to this work: the lowest-commitment door, built for daily contact. In development now.</p>
+      <div class="mt-3 reveal"><a class="btn btn-fire" href="/sage" data-cta="offers_sage">Preview Sage &amp; Join the Waitlist</a></div>
+    </div>
+  </section>
+
+  <!-- FIRST SIGNAL -->
+  <section id="first-signal" class="s-parchment">
+    <div class="wrap narrow">
+      <span class="kicker reveal">The Map · $97</span>
+      <h2 class="reveal">The First Signal</h2>
+      <p class="mt-2 lede reveal">Find out what your body is actually running.</p>
+      <p class="reveal">One live 90-minute session, one-to-one. We map your baseline state, the survival pattern you default to under pressure, and the lineage thread it came down. Then we anchor one new option in the body — somatically, not conceptually.</p>
+      <p class="reveal"><strong>You leave with it written down:</strong></p>
+      <ul class="plain-list" data-stagger>
+        <li class="reveal">A written map of your states and patterns</li>
+        <li class="reveal">The inherited thread underneath your default pattern</li>
+        <li class="reveal">One somatic anchor for a new response</li>
+        <li class="reveal">A clear next step into the work</li>
+      </ul>
+      <p class="mt-2 reveal">For people already in motion — who understand themselves and are ready to work where the pattern actually lives.</p>
+      <div class="mt-3 reveal">
+        <a class="btn btn-fire" href="https://stan.store/Sagradaintegration/p/story-rewrite-intensive-" data-cta="book_first_signal" rel="noopener">Book Your Session · $97</a>
+        <p class="mt-2"><mark class="approval">OWNER APPROVAL REQUIRED — this Stan product's slug reads "story-rewrite-intensive." Confirm it is the $97 First Signal session (correct name and price) or replace with the correct Stan URL.</mark></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HELD -->
+  <section id="held" class="s-bone">
+    <div class="wrap narrow">
+      <span class="kicker reveal">The Practice · $150</span>
+      <h2 class="reveal">Held</h2>
+      <p class="mt-2 lede reveal">The somatic integration workbook, plus group calls to work it live.</p>
+      <p class="reveal">Trace the pattern on the page — the inherited story, the moment it took hold, and the first line of the one that replaces it. Then bring it to a group call and work it in real time, in company. Self-paced between calls. Built on the Story Medicine framework.</p>
+      <p class="reveal">For the people who want the work in their hands before they want it one-to-one.</p>
+      <div class="mt-3 reveal">
+        <a class="btn btn-fire" href="https://stan.store/Sagradaintegration/p/-story-medicine-workbook" data-cta="get_held" rel="noopener">Start with the Workbook</a>
+        <p class="mt-2"><mark class="approval">OWNER APPROVAL REQUIRED — price confirmed at $150. Confirm the Stan product (currently the Story Medicine Workbook listing) matches Held at $150, and confirm group-call cadence, before launch.</mark></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- IN CONNECTION -->
+  <section id="in-connection" class="s-media scrim-jungle">
+    <div class="media" data-parallax="0.08">
+      <Picture
+        src={handsHoldingWater} width={1280} quality={65}
+        widths={[768, 1280]}
+        sizes="100vw"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        alt="Two hands cupping golden water between them"
+        loading="lazy"
+      />
+    </div>
+    <div class="wrap narrow">
+      <span class="kicker reveal">The Bond · One-to-one, relational</span>
+      <h2 class="reveal">In Connection</h2>
+      <p class="mt-2 lede reveal" style="color:var(--bone);">You did the work alone, and then you got close to someone and the old wiring fired anyway.</p>
+      <p class="reveal">Closeness has its own nervous system — what it reaches for, what it guards, what it inherited. One-on-one, we work the pattern where it actually lives: in the space between you and another person. Not the origin story — the bond.</p>
+      <div class="mt-3 reveal">
+        <a class="btn btn-ghost" href="/contact?topic=one-to-one" data-cta="inquire_in_connection">Inquire About In Connection</a>
+        <p class="mt-2"><mark class="approval">OWNER APPROVAL REQUIRED — no price was provided for In Connection (the previous site listed "from $750" under the name "Wired for Connection"). Confirm the offer name, price, and whether it gets a dedicated Stan product; until then the CTA routes to inquiry.</mark></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY MEDICINE -->
+  <section id="story-medicine" class="s-media scrim-wine">
+    <div class="media" data-parallax="0.08">
+      <Picture
+        src={texturedWater} width={1280} quality={65}
+        widths={[768, 1280]}
+        sizes="100vw"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        alt="Golden water moving over textured sand at last light"
+        loading="lazy"
+      />
+    </div>
+    <div class="wrap narrow">
+      <span class="kicker reveal">The Flagship · $750</span>
+      <h2 class="reveal">Story Medicine™</h2>
+      <p class="mt-2 lede reveal" style="color:var(--bone);">When your mind knows better — and your body still won't believe it.</p>
+      <p class="reveal">The flagship one-to-one container. Locate the story your body is telling, trace the lineage it came from, and build the nervous system capacity to hold a different ending. State first. Story second.</p>
+      <div class="mt-3 reveal"><a class="btn btn-fire" href="/story-medicine" data-cta="offers_story_medicine">Explore the Full Container</a></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="s-bone">
+    <div class="wrap">
+      <div class="center"><span class="kicker reveal">Plain Answers</span><h2 class="reveal">Choosing a door.</h2></div>
+      <div class="faq mt-3">
+        <details>
+          <summary>Where should I start?</summary>
+          <p>If you want daily, low-commitment contact with the work, start with <a href="/sage">Sage</a>. If you want the work in your hands, start with <a href="#held">Held</a> ($150). If you're ready to work one-to-one, start with <a href="#first-signal">The First Signal</a> — $97, one 90-minute session that maps what your body is actually running — and continue into <a href="/story-medicine">Story Medicine™</a> if it's a fit.</p>
+        </details>
+        <details>
+          <summary>What's the difference between Sage and Story Medicine™?</summary>
+          <p>Sage is the low-commitment entry point: a daily somatic practice app for the days between sessions. Story Medicine™ is the high-commitment flagship: a one-to-one container working at the nervous system level. Sage keeps the work compounding daily; Story Medicine is where the pattern gets worked directly.</p>
+        </details>
+        <details>
+          <summary>Do you work with clients remotely?</summary>
+          <p>Yes — all sessions are one-to-one and virtual, worldwide.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+</Base>
+
+<style>
+  .chooser-section { padding: clamp(7rem, 16vh, 11rem) 0; }
+  /* deep obsidian scrim so the ember texture stays a whisper */
+  .chooser-section::before {
+    background: linear-gradient(rgba(26, 23, 20, 0.82), rgba(26, 23, 20, 0.88));
+  }
+  /* anchored sections land below the fixed nav comfortably */
+  section[id] { scroll-margin-top: 5rem; }
+</style>

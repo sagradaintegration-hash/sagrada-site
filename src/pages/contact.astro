@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Contact | SAGRADA Integration"
+  description="Write to Ixel Madrigal directly. Every message is read personally and answered within two business days."
+>
+<main>
+
+  <section class="hero hero-short s-obsidian">
+    <div class="wrap">
+      <span class="kicker reveal">Contact</span>
+      <h1 class="reveal">Say where you are.</h1>
+      <p class="sub reveal">I read every message myself and reply within two business days.</p>
+    </div>
+  </section>
+
+  <section class="s-parchment">
+    <div class="wrap narrow">
+      <div class="contact-sent" hidden>
+        <h2>Received.</h2>
+        <p class="mt-1">Your message is in. A confirmation is on its way to your inbox, and a personal reply follows within two business days.</p>
+        <hr class="rule" />
+      </div>
+      <form class="capture contact-form" method="post" action="/contact.php">
+        <label for="c-name">Name</label>
+        <input id="c-name" type="text" name="name" autocomplete="name" required />
+        <label for="c-email">Email</label>
+        <input id="c-email" type="email" name="email" autocomplete="email" required />
+        <label for="c-topic">This is about</label>
+        <select id="c-topic" name="topic">
+          <option value="general">Something else</option>
+          <option value="one-to-one">One-to-one work (Story Medicine™, The First Signal, In Connection)</option>
+          <option value="sage">Sage — the app</option>
+          <option value="held">Held — workbook &amp; group calls</option>
+        </select>
+        <label for="c-msg">Your message</label>
+        <textarea id="c-msg" name="message" rows="6" required></textarea>
+        <p class="hp" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off" /></p>
+        <button class="btn btn-fire" type="submit">Send</button>
+      </form>
+      <p class="mt-3" style="font-size:0.9rem;">Prefer email? <a href="mailto:hello@sagradaintegration.com">hello@sagradaintegration.com</a>
+      <br /><mark class="approval">OWNER APPROVAL REQUIRED — the old Privacy/Terms pages used sagradaintegration@gmail.com while CTAs used hello@sagradaintegration.com. Pick one public address; this build assumes hello@. Confirm the hello@ mailbox exists and is monitored.</mark></p>
+    </div>
+  </section>
+
+</main>
+</Base>
+
+<script is:inline>
+  // Preselect topic from ?topic= (e.g. /contact?topic=one-to-one from In Connection CTA)
+  const t = new URLSearchParams(location.search).get("topic");
+  if (t) { const s = document.getElementById("c-topic"); if (s && [...s.options].some(o => o.value === t)) s.value = t; }
+</script>

@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+import { Picture } from 'astro:assets';
+
+import handsLiftingWater from '../assets/img/hands-lifting-water.jpg';
+import founderMonstera from '../assets/img/founder-monstera.jpg';
+import palmLeaves from '../assets/img/palm-leaves-golden.png';
+
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://sagradaintegration.com/about#person",
+  "name": "Ixel Madrigal",
+  "url": "https://sagradaintegration.com/about",
+  "jobTitle": "Somatic Guide & ICF-Certified Coach",
+  "worksFor": { "@id": "https://sagradaintegration.com/#org" },
+  "knowsAbout": [
+    "Nervous system regulation",
+    "Somatic coaching",
+    "Narrative identity",
+    "Polyvagal theory",
+    "Psychedelic somatic integration",
+    "Intergenerational patterns"
+  ],
+  "hasCredential": [
+    "ICF-Certified Coach",
+    "500-hour Yoga Teacher Training",
+    "Dual certifications in Psychedelic Somatic Integration"
+  ],
+  "sameAs": [
+    "https://www.instagram.com/sagradaintegration/",
+    "https://youtube.com/@sagradaintegration"
+  ],
+  "description": "Ixel Madrigal is a somatic guide and ICF-certified, trauma-informed coach, and the founder of SAGRADA Integration. A filmmaker for a decade before a decade of somatic study, she created Story Medicine™ — somatic narrative work for people who have done years of therapy and self-work and still watch their patterns run."
+});
+---
+<Base
+  title="From Filmmaker to Somatic Guide: The SAGRADA Story | About"
+  description="Ixel Madrigal's path from film to nervous system work. A decade of somatic study, and the philosophy behind SAGRADA Integration."
+  schema={schema}
+>
+<main>
+
+  <!-- HERO — hands lifting water, headline low and centered -->
+  <section class="hero hero-mid s-media scrim-hero center">
+    <div class="media breath">
+      <Picture
+        src={handsLiftingWater} width={1920} quality={72}
+        widths={[768, 1280, 1920]}
+        sizes="100vw"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        alt="Cupped hands lifting water from a still lake, water falling through the fingers"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="wrap narrow" style="margin-inline:auto;">
+      <span class="kicker reveal">About</span>
+      <h1 class="reveal">You did the work.<br />The body didn't get the message.</h1>
+      <p class="sub reveal" style="margin-inline:auto;">I'm Ixel Madrigal — a somatic guide for the people who've read the books, done the therapy, and still feel the pattern run. Here's how I found this work, and why I can take you where you're going.</p>
+    </div>
+  </section>
+
+  <section class="s-parchment">
+    <div class="wrap narrow">
+      <span class="kicker reveal">"You've tried everything. The pattern still runs."</span>
+      <p class="lede reveal">You know the pattern. The over-giving until you collapse. The shutting down the moment someone needs more than you have left. You've done the therapy. You can narrate the whole thing — origin, trigger, aftermath — in real time, while it's happening.</p>
+      <p class="lede devotional reveal">And it happens anyway.</p>
+      <p class="reveal">That's not weak effort. It's the wrong address. You've been working on your mind. The pattern was never there.</p>
+      <p class="reveal">It lives lower. In the chest that tightens before you've decided to panic. In the hands that go cold before you've decided to leave. You cannot think your way out of a body that has already decided. You have to move through it — and almost no one has shown you how.</p>
+      <p class="reveal">That's what I built Sagrada to do. Not therapy. Not another framework to understand yourself with. A way to take what you already know and finally get it into the body that has to live it.</p>
+      <p class="reveal"><strong>Insight changes understanding. Somatic healing changes the pattern.</strong></p>
+      <p class="reveal">And what changes here doesn't end with you. What you stop carrying, the next person never has to pick up.</p>
+    </div>
+  </section>
+
+  <!-- FOUNDER — atmospheric monstera panel, not a portrait -->
+  <section class="s-media scrim-jungle">
+    <div class="media" data-parallax="0.08">
+      <Picture
+        src={founderMonstera} width={1920} quality={70}
+        widths={[768, 1280, 1920]}
+        sizes="100vw"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        alt="Dark tropical monstera leaves in low light — Sagrada"
+        loading="lazy"
+      />
+    </div>
+    <div class="wrap narrow">
+      <span class="kicker reveal">The Work Behind the Work</span>
+      <h2 class="reveal">I'm Ixel Madrigal. I came to this by loss, not by choice.</h2>
+      <p class="mt-2 reveal">For a decade I was a filmmaker, telling other people's stories through a lens. Then my hero died — suddenly — and grief took apart every version of myself I had built to stay safe. I couldn't think my way through it. I had to go into the body. That's where Sagrada was born.</p>
+      <p class="reveal">A decade of somatic study later, one truth has held: healing is not a solo project. It happens in the body, in relationship, and it ripples outward — to your family, your work, and everyone who comes after you. I named this work Sagrada — sacred — for the ground it stands on, and for the lineage I come from.</p>
+      <p class="reveal"><mark class="approval">OWNER APPROVAL REQUIRED — this section uses an atmospheric foliage image, not a portrait. Swap in a real founder photo when one is supplied.</mark></p>
+      <hr class="rule" />
+      <p class="entity reveal">SAGRADA Integration is the practice of Ixel Madrigal, a somatic guide and ICF-certified, trauma-informed coach with a decade of somatic training. It exists for people who have done years of therapy and self-work and still watch their patterns run — because the pattern doesn't live in the mind that understands it; it lives in the nervous system. The work spans Sage, a daily somatic practice app, through Story Medicine™, the flagship one-to-one container. All sessions are virtual, worldwide.</p>
+    </div>
+  </section>
+
+  <section class="s-bone">
+    <div class="wrap narrow">
+      <span class="kicker reveal">What I Believe</span>
+      <h2 class="reveal">The philosophy behind this work</h2>
+      <ul class="plain-list mt-2" data-stagger>
+        <li class="reveal">The state of your nervous system is not a personal problem to solve. It is a gift you give to the world.</li>
+        <li class="reveal">Change happens at the nervous system level, not the cognitive level.</li>
+        <li class="reveal">Your body knows the truth your mind is trying to rationalize.</li>
+        <li class="reveal">You're not broken — you're in transition.</li>
+        <li class="reveal">How you are being is your legacy.</li>
+        <li class="reveal">Your embodiment is activism. Your coherence is a political act.</li>
+        <li class="reveal">The world needs your presence. Your truth. Your aliveness. Your autonomy.</li>
+      </ul>
+      <p class="mt-2 reveal"><em>That's what we do here.</em></p>
+    </div>
+  </section>
+
+  <section class="s-parchment">
+    <div class="wrap narrow">
+      <span class="kicker reveal">Credentials</span>
+      <h2 class="reveal">Training &amp; experience</h2>
+      <ul class="plain-list mt-2" data-stagger>
+        <li class="reveal">10+ years teaching embodiment practices internationally</li>
+        <li class="reveal">ICF-Certified Coach</li>
+        <li class="reveal">500-hour Yoga Teacher Training</li>
+        <li class="reveal">Dual certifications in Psychedelic Somatic Integration</li>
+        <li class="reveal">Plant medicine ceremonial experience with indigenous shamans in Peru</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="s-media scrim-golden center">
+    <div class="media" data-parallax="0.08">
+      <Picture
+        src={palmLeaves} width={1280} quality={60}
+        widths={[768, 1280]}
+        sizes="100vw"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        alt="Palm fronds backlit by low golden-hour sun"
+        loading="lazy"
+      />
+    </div>
+    <div class="wrap narrow">
+      <span class="kicker reveal">Ready?</span>
+      <h2 class="reveal">Start with the map.</h2>
+      <p class="mt-2 reveal">One session. Ninety minutes. You leave knowing what your body is actually running.</p>
+      <div class="btn-row mt-3 reveal" style="justify-content:center;">
+        <a class="btn btn-fire" href="/offers#first-signal" data-cta="about_first_signal">The First Signal · $97</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+</Base>

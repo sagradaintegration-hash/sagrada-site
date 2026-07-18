@@ -1,0 +1,262 @@
+---
+import Base from '../layouts/Base.astro';
+import { Picture } from 'astro:assets';
+
+import womanGoldenWater from '../assets/img/woman-golden-water.jpg';
+import texturedWater from '../assets/img/textured-water-golden.png';
+
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://sagradaintegration.com/story-medicine#service",
+      "name": "Story Medicine™",
+      "serviceType": "Somatic coaching — one-to-one nervous system and narrative identity work",
+      "provider": { "@id": "https://sagradaintegration.com/#org" },
+      "areaServed": "Worldwide",
+      "availableChannel": { "@type": "ServiceChannel", "serviceUrl": "https://sagradaintegration.com/story-medicine", "name": "Virtual (video sessions)" },
+      "description": "The flagship one-to-one somatic coaching container for the gap between understanding and embodiment. Four phases: Excavate, Regulate, Rewrite, Embody. Not therapy or a substitute for licensed mental health treatment.",
+      "offers": [
+        { "@type": "Offer", "price": "750", "priceCurrency": "USD", "url": "https://sagradaintegration.com/story-medicine" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Story Medicine™?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Story Medicine™ is a one-to-one somatic coaching container built for the gap between understanding and embodiment — for people who can name their pattern precisely and still watch it run. It locates the story the body is telling, traces the lineage it came from, and builds the nervous system capacity to hold a different ending. State first. Story second." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is Story Medicine different from therapy?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Therapy typically works with processing the past and diagnosing pathology. Story Medicine is not therapy, crisis intervention, or a substitute for licensed mental health treatment. It assumes you already understand your patterns, and works underneath the understanding — at the nervous system level, where insight becomes change." }
+        },
+        {
+          "@type": "Question",
+          "name": "What method does Story Medicine use?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Four phases: Excavate (map the survival narratives the nervous system still runs), Regulate (build somatic capacity and expand the window of tolerance), Rewrite (narrative identity practices authoring a story the body can believe), Embody (rehearse the new narrative somatically until it becomes the default state). Grounded in Polyvagal Theory, narrative identity research, and epigenetics — Porges (2011), Buric et al. (2017), Carleial et al. (2021), van der Kolk (2014)." }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Story Medicine cost?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Story Medicine™ is $750, one-to-one and virtual worldwide. The First Signal — a single 90-minute nervous system mapping session — is $97 and is the most common starting point." }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is Story Medicine for?",
+          "acceptedAnswer": { "@type": "Answer", "text": "People who have done therapy, coaching, or sat with medicine — and the patterns still run. People who understand their triggers intellectually while the body keeps choosing the old response. It is not for people seeking therapy or crisis intervention, a quick fix, or someone to tell them what to do." }
+        }
+      ]
+    }
+  ]
+});
+---
+<Base
+  title="Story Medicine™ — The Flagship Somatic Container | SAGRADA"
+  description="Story Medicine™ — the flagship one-to-one container for the gap between understanding and embodiment. Eight weeks of working where the pattern actually lives."
+  schema={schema}
+>
+<main>
+
+  <!-- HERO — ceremonial weight: woman in golden water under a deep-wine scrim -->
+  <section class="hero s-media scrim-wine">
+    <div class="media breath">
+      <Picture
+        src={womanGoldenWater} width={736} quality={72}
+        widths={[736]}
+        sizes="100vw"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        alt="A woman resting in golden water at last light"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="wrap">
+      <span class="kicker reveal">The Flagship Container</span>
+      <h1 class="reveal">Story Medicine™</h1>
+      <p class="sub reveal">When your mind knows better — and your body still won't believe it.</p>
+      <div class="btn-row mt-2 reveal">
+        <a class="btn btn-fire" href="#invest" data-cta="sm_hero_enroll">See Pricing &amp; Enroll</a>
+        <a class="btn btn-ghost" href="#inquiry" data-cta="sm_hero_inquire">Ask a Question First</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-parchment">
+    <div class="wrap narrow">
+      <span class="kicker reveal">The Pattern</span>
+      <p class="lede reveal">You've done the work. You can name the pattern. You can trace it back to its origin. You understand, intellectually, exactly what's happening.</p>
+      <p class="reveal">And yet — the same reactions. The same relational loops. The same body that tightens in the old familiar ways. Not because you haven't done enough work. Because the work hasn't reached the body.</p>
+      <p class="reveal">Your nervous system is still running a program written years ago — a survival story that made perfect sense at the time. But you've outgrown it. Your mind knows this. Your body doesn't.</p>
+      <p class="reveal">Story Medicine was built for this exact moment — the gap between understanding and embodiment. Between knowing what needs to change and actually changing it at the level that matters.</p>
+    </div>
+  </section>
+
+  <!-- QUOTE CARD — core line -->
+  <section class="s-obsidian quote-card">
+    <div class="wrap">
+      <div class="q-rule"></div>
+      <p>Insight changes understanding.<br />Somatic healing changes the pattern.</p>
+      <div class="q-rule"></div>
+    </div>
+  </section>
+
+  <section class="s-earth">
+    <div class="wrap">
+      <div class="center">
+        <span class="kicker reveal">The Process</span>
+        <h2 class="reveal">Four phases of somatic work</h2>
+      </div>
+      <div class="phases mt-3" data-stagger>
+        <div class="phase reveal">
+          <h3>Excavate</h3>
+          <p>We map the survival narratives your nervous system is still running — the stories that once protected you but now limit you.</p>
+        </div>
+        <div class="phase reveal">
+          <h3>Regulate</h3>
+          <p>We build somatic capacity — expanding your window of tolerance so your body can hold the truth without collapsing or bracing.</p>
+        </div>
+        <div class="phase reveal">
+          <h3>Rewrite</h3>
+          <p>We use narrative identity practices to consciously author a new story — one your body can believe, not just your mind.</p>
+        </div>
+        <div class="phase reveal">
+          <h3>Embody</h3>
+          <p>The new narrative is rehearsed somatically until it becomes your default state — not a performance, but a new way of being.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-parchment">
+    <div class="wrap narrow">
+      <span class="kicker reveal">The Container</span>
+      <h2 class="reveal">What you receive</h2>
+      <ul class="plain-list mt-2" data-stagger>
+        <li class="reveal">One-to-one somatic coaching sessions, virtual</li>
+        <li class="reveal">Nervous system excavation + narrative rewrite protocols</li>
+        <li class="reveal">Somatic practice library (audio &amp; video)</li>
+        <li class="reveal">Narrative workbook for between-session integration</li>
+        <li class="reveal">Between-session Voxer support</li>
+        <li class="reveal">Integration session to close the container</li>
+      </ul>
+      <p class="mt-2 reveal"><mark class="approval">OWNER APPROVAL REQUIRED — this inclusion list carries over from the previous 6-session offer. Confirm what the $750 container actually includes before launch.</mark></p>
+    </div>
+  </section>
+
+  <section class="s-jade">
+    <div class="wrap narrow">
+      <span class="kicker reveal">The Science</span>
+      <h2 class="reveal">Grounded in neuroscience. Delivered with ceremony.</h2>
+      <p class="mt-2 reveal"><strong>Polyvagal Theory</strong> — Your nervous system determines whether real change is neurologically possible. Story Medicine creates the physiological conditions for it.</p>
+      <p class="reveal"><strong>Narrative Identity</strong> — The gap between your performed self and your authentic self creates measurable physiological stress. We close that gap somatically.</p>
+      <p class="reveal"><strong>Epigenetic Science</strong> — Somatic and narrative practices can reverse the molecular signature of chronic stress at the cellular level. This is mechanism, not metaphor.</p>
+      <p class="reveal" style="font-size:0.9rem; opacity:0.8;">Built on peer-reviewed research including Porges (2011), Buric et al. (2017), Carleial et al. (2021), and van der Kolk (2014).</p>
+    </div>
+  </section>
+
+  <section class="s-bone">
+    <div class="wrap narrow">
+      <h2 class="reveal">This is for you if:</h2>
+      <ul class="plain-list mt-2" data-stagger>
+        <li class="reveal">You've done therapy, coaching, or sat with medicine — and the patterns still run.</li>
+        <li class="reveal">You understand your triggers intellectually but your body keeps choosing the old response.</li>
+        <li class="reveal">You feel successful on paper but fragmented or exhausted underneath.</li>
+        <li class="reveal">You're ready to stop managing symptoms and start living from truth.</li>
+      </ul>
+      <h2 class="mt-3 reveal">This is not for you if:</h2>
+      <ul class="plain-list mt-2" data-stagger>
+        <li class="reveal">You're looking for therapy or crisis intervention.</li>
+        <li class="reveal">You want someone to tell you what to do.</li>
+        <li class="reveal">You're not willing to sit with discomfort.</li>
+        <li class="reveal">You're looking for a quick fix or surface-level coaching.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- INVESTMENT -->
+  <section id="invest" class="s-media scrim-wine center">
+    <div class="media" data-parallax="0.08">
+      <Picture
+        src={texturedWater} width={1280} quality={65}
+        widths={[768, 1280]}
+        sizes="100vw"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        alt="Golden water moving over textured sand at last light"
+        loading="lazy"
+      />
+    </div>
+    <div class="wrap narrow">
+      <span class="kicker reveal">The Investment</span>
+      <h2 class="reveal">$750</h2>
+      <p class="mt-2 reveal">The flagship container. One-to-one. Virtual, worldwide.</p>
+      <p class="reveal"><mark class="approval">OWNER APPROVAL REQUIRED — price confirmed at $750. Define duration and session count, and update the Stan product (stan.store/Sagradaintegration/p/story-medicine, which still carries the old monthly pricing) before launch.</mark></p>
+      <div class="btn-row mt-3 reveal" style="justify-content:center;">
+        <a class="btn btn-fire" href="https://stan.store/Sagradaintegration/p/story-medicine" data-cta="sm_enroll" rel="noopener">Enroll</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="s-parchment">
+    <div class="wrap">
+      <div class="center"><span class="kicker reveal">Plain Answers</span><h2 class="reveal">What people ask before they enter.</h2></div>
+      <div class="faq mt-3">
+        <details>
+          <summary>What is Story Medicine™?</summary>
+          <p>A one-to-one somatic coaching container built for the gap between understanding and embodiment — for people who can name their pattern precisely and still watch it run. It locates the story the body is telling, traces the lineage it came from, and builds the nervous system capacity to hold a different ending. State first. Story second.</p>
+        </details>
+        <details>
+          <summary>How is this different from therapy?</summary>
+          <p>Therapy typically works with processing the past and diagnosing pathology. Story Medicine is not therapy, crisis intervention, or a substitute for licensed mental health treatment. It assumes you already understand your patterns, and works underneath the understanding — at the nervous system level, where insight becomes change.</p>
+        </details>
+        <details>
+          <summary>What method does it use?</summary>
+          <p>Four phases: Excavate, Regulate, Rewrite, Embody. Grounded in Polyvagal Theory, narrative identity research, and epigenetics — Porges (2011), Buric et al. (2017), Carleial et al. (2021), van der Kolk (2014).</p>
+        </details>
+        <details>
+          <summary>What does it cost?</summary>
+          <p>$750 — one-to-one, virtual, worldwide. The First Signal, a single 90-minute mapping session, is $97 and is the most common starting point.</p>
+        </details>
+        <details>
+          <summary>Who is it for?</summary>
+          <p>People who have done therapy, coaching, or sat with medicine — and the patterns still run. It is not for people seeking therapy or crisis intervention, a quick fix, or someone to tell them what to do.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- INQUIRY — high-commitment lead capture -->
+  <section id="inquiry" class="s-bone">
+    <div class="wrap narrow">
+      <span class="kicker reveal">Not ready to enroll?</span>
+      <h2 class="reveal">Ask the question you're sitting with.</h2>
+      <p class="mt-2 reveal">Tell me where you are and what's still running. I read every one of these myself and reply personally within two business days.</p>
+      <form class="capture mt-2" data-path="story-medicine" data-ok="Received. I'll reply personally within two business days.">
+        <label for="sm-name">First name</label>
+        <input id="sm-name" type="text" name="name" autocomplete="given-name" />
+        <label for="sm-email">Email</label>
+        <input id="sm-email" type="email" name="email" autocomplete="email" required />
+        <label for="sm-note">Where are you with this?</label>
+        <textarea id="sm-note" name="note" rows="4"></textarea>
+        <p class="hp" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off" /></p>
+        <button class="btn btn-fire" type="submit">Send</button>
+        <p class="form-msg" role="status"></p>
+      </form>
+      <p class="mt-2" style="font-size:0.9rem;">Or start smaller: <a href="/offers#first-signal">The First Signal</a> — one 90-minute mapping session, $97.</p>
+    </div>
+  </section>
+
+</main>
+</Base>
+
+<style>
+  section[id] { scroll-margin-top: 5rem; }
+  /* the small hero source (736w) reads soft — lean on the wine scrim, not the pixels */
+  .hero :global(.media img) { object-position: 50% 35%; }
+</style>

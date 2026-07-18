@@ -1,0 +1,60 @@
+---
+import '@fontsource/cormorant-garamond/300.css';
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/300-italic.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/jost/200.css';
+import '@fontsource/jost/300.css';
+import '@fontsource/jost/400.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+// preload the two above-the-fold fonts so the swap happens before first paint
+import cormorant300 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-300-normal.woff2?url';
+import jost300 from '@fontsource/jost/files/jost-latin-300-normal.woff2?url';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  schema?: string;   // raw JSON-LD, passed through verbatim
+  canonical?: string;
+  noindex?: boolean;
+  solidHeader?: boolean;  // for pages with no dark hero behind the nav
+}
+const { title, description, ogTitle, ogDescription, schema, canonical, noindex, solidHeader } = Astro.props;
+
+// Analytics: create a free Umami Cloud site, paste the website ID here, rebuild.
+// Empty string = no analytics script ships (Astro strips HTML comments, so a
+// "commented-out" tag would go live — this flag is the off switch instead).
+const UMAMI_WEBSITE_ID = '';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta property="og:title" content={ogTitle ?? title} />
+  <meta property="og:description" content={ogDescription ?? description} />
+  <meta property="og:type" content="website" />
+  {canonical && <link rel="canonical" href={canonical} />}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href={cormorant300} />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href={jost300} />
+  <script is:inline>document.documentElement.classList.add('js');</script>
+  {UMAMI_WEBSITE_ID && <script defer src="https://cloud.umami.is/script.js" data-website-id={UMAMI_WEBSITE_ID}></script>}
+  {schema && <script type="application/ld+json" set:html={schema} />}
+</head>
+<body>
+  <Header solid={solidHeader} />
+  <slot />
+  <Footer />
+  <script src="../scripts/main.js"></script>
+  <script src="../scripts/motion.js"></script>
+</body>
+</html>

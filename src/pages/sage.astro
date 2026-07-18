@@ -1,0 +1,167 @@
+---
+import Base from '../layouts/Base.astro';
+import { Picture } from 'astro:assets';
+
+import fernSpiral from '../assets/img/fern-spiral.png';
+
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://sagradaintegration.com/sage#app",
+      "name": "Sage",
+      "applicationCategory": "HealthApplication",
+      "creator": { "@id": "https://sagradaintegration.com/#org" },
+      "url": "https://sagradaintegration.com/sage",
+      "description": "Sage is a body-intelligence companion app by SAGRADA Integration: a daily body-based check-in, a library of guided somatic practices, and a regulated companion for the days between sessions. Built on the Story Medicine™ methodology. Not a meditation app. In development; waitlist open."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Sage?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sage is a daily somatic practice app by SAGRADA Integration — a body-based check-in, a library of guided practices, and a regulated companion for the days between sessions. It is the lowest-commitment entry point into the Sagrada body of work." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Sage a meditation app?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Meditation apps offer content; Sage is built on the Story Medicine™ methodology and starts with state, not with mood labels or generic calm. It exists to close the integration gap — the six days between sessions where work usually dissipates — so the work compounds instead." }
+        },
+        {
+          "@type": "Question",
+          "name": "When does Sage launch?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sage is in development now. The waitlist hears first — your waitlist email becomes your account when the app ships." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Sage replace sessions?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Sage is a companion for the days between sessions, not a replacement for them. When you want the pattern mapped and worked one-to-one, that's The First Signal ($97, one 90-minute session) and Story Medicine™, the flagship container." }
+        }
+      ]
+    }
+  ]
+});
+---
+<Base
+  title="Sage — A Daily Somatic Practice in Your Pocket | SAGRADA"
+  description="Sage: a body-based check-in, a library of guided practices, and a regulated companion for the days between sessions. Join the waitlist."
+  schema={schema}
+>
+<main>
+
+  <!-- HERO — emergence: unfurling growth in the jade register -->
+  <section class="hero hero-mid s-media scrim-jade">
+    <div class="media breath">
+      <Picture
+        src={fernSpiral} width={1024} quality={50}
+        widths={[768, 1024]}
+        sizes="100vw"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        alt="New growth unfurling in golden light — emergence"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="wrap">
+      <span class="kicker reveal">The App · In Development</span>
+      <h1 class="reveal">Sage</h1>
+      <p class="sub reveal">A daily somatic practice in your pocket — a body-based check-in, a library of guided practices, and a regulated companion for the days between sessions.</p>
+      <div class="btn-row mt-2 reveal">
+        <a class="btn btn-fire" href="#waitlist" data-cta="sage_hero_waitlist">Join the Waitlist</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-parchment">
+    <div class="wrap narrow">
+      <span class="kicker reveal">Why an app</span>
+      <h2 class="reveal">The pattern doesn't keep session hours.</h2>
+      <p class="mt-2 reveal">It fires on a Tuesday morning, in traffic, mid-conversation — in the hours no practitioner is in the room. Sage is built for those hours.</p>
+      <p class="reveal">It is the lowest-commitment door into this work: no container to enter, no application, no session to schedule. A check-in that starts in the body, a practice matched to the state you're actually in, and a steady companion for the days between everything else.</p>
+      <p class="reveal">Sage is not therapy, and it isn't trying to be. It's daily contact with your own system.</p>
+    </div>
+  </section>
+
+  <!-- APP PREVIEW -->
+  <section class="s-obsidian">
+    <div class="wrap center">
+      <span class="kicker reveal">A Preview</span>
+      <div class="phone mt-3 reveal" data-tilt="6" role="img" aria-label="Preview of the Sage app: a slow breathing pulse with a body-based check-in prompt">
+        <small>Sage · Check-in</small>
+        <div class="pulse"></div>
+        <small class="pulse-words" data-pulse-words="Check in|Practice|Return">Check in</small>
+        <p>Where is your body<br />right now?</p>
+      </div>
+      <div class="wrap narrow mt-3">
+        <ul class="plain-list" style="text-align:left;" data-stagger>
+          <li class="reveal"><strong>Body-based check-in</strong> — starts with state, not with mood labels.</li>
+          <li class="reveal"><strong>Guided practice library</strong> — somatic practices matched to where your system actually is.</li>
+          <li class="reveal"><strong>A regulated companion</strong> — for the days between sessions, not a replacement for them.</li>
+        </ul>
+        <p class="mt-2 reveal" style="font-size:0.9rem; opacity:0.8;">In development now. Feature set at launch may differ — the waitlist will hear first, and honestly.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST -->
+  <section id="waitlist" class="s-jade">
+    <div class="wrap narrow center">
+      <span class="kicker reveal">The Waitlist</span>
+      <h2 class="reveal">Be first in the door.</h2>
+      <p class="mt-2 reveal">Leave your email and you'll hear when Sage opens — and not much before that. Your waitlist email becomes your account when the app ships.</p>
+      <p class="reveal"><mark class="approval">OWNER APPROVAL REQUIRED — internal build plan says Aug–Sep 2026. Decide whether to state a public window here or keep it at "in development."</mark></p>
+      <form class="capture mt-2" data-path="sage" data-ok="Confirmed — you're on the Sage list." style="margin:0 auto; text-align:left;">
+        <label for="sage-name">First name (optional)</label>
+        <input id="sage-name" type="text" name="name" autocomplete="given-name" />
+        <label for="sage-email">Email</label>
+        <input id="sage-email" type="email" name="email" autocomplete="email" required />
+        <p class="hp" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off" /></p>
+        <button class="btn btn-fire" type="submit">Join the Waitlist</button>
+        <p class="form-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="s-parchment">
+    <div class="wrap">
+      <div class="center"><span class="kicker reveal">Plain Answers</span><h2 class="reveal">What Sage is — and isn't.</h2></div>
+      <div class="faq mt-3">
+        <details>
+          <summary>What is Sage?</summary>
+          <p>A daily somatic practice app — a body-based check-in, a library of guided practices, and a regulated companion for the days between sessions. It is the lowest-commitment entry point into this body of work.</p>
+        </details>
+        <details>
+          <summary>Is Sage a meditation app?</summary>
+          <p>No. Meditation apps offer content; Sage is built on the Story Medicine™ methodology and starts with state, not with mood labels or generic calm. It exists to close the integration gap — the six days between sessions where the work usually dissipates — so the work compounds instead.</p>
+        </details>
+        <details>
+          <summary>When does Sage launch?</summary>
+          <p>Sage is in development now. The waitlist hears first — your waitlist email becomes your account when the app ships.</p>
+        </details>
+        <details>
+          <summary>Does Sage replace sessions?</summary>
+          <p>No. Sage is a companion for the days between sessions, not a replacement for them. When you want the pattern mapped and worked one-to-one, that's <a href="/offers#first-signal">The First Signal</a> and <a href="/story-medicine">Story Medicine™</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIDGE TO DEPTH -->
+  <section class="s-bone">
+    <div class="wrap narrow">
+      <span class="kicker reveal">When you want more than daily practice</span>
+      <h2 class="reveal">Sage is the door. The rooms are open.</h2>
+      <p class="mt-2 reveal">When daily contact isn't enough — when you want the pattern mapped and worked one-to-one — that's <a href="/offers#first-signal">The First Signal</a> ($97, one session) and <a href="/story-medicine">Story Medicine™</a>, the flagship container.</p>
+    </div>
+  </section>
+
+</main>
+</Base>
+
+<style>
+  section[id] { scroll-margin-top: 5rem; }
+</style>

@@ -1,0 +1,21 @@
+{
+  "name": "sagrada-site",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev --port 8140",
+    "build": "astro build",
+    "preview": "astro preview --port 8140"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.2.11",
+    "@fontsource/jost": "^5.2.8",
+    "astro": "^7.1.0",
+    "sharp": "^0.35.3"
+  },
+  "type": "module",
+  "private": true
+}
