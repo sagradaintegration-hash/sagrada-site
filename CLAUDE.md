@@ -43,10 +43,13 @@ The reference/content package this was built from lives one directory up
    free-to-begin/waitlist. Never invent tiers, testimonials, or results.
 4. **Founder name.** "Ixel Madrigal" only — never "(IX)", never "IX" alone in
    public copy or schema (owner decision, July 2026).
-5. **Approval flags.** Every `<mark class="approval">OWNER APPROVAL REQUIRED …</mark>`
-   is intentional visible content, not a bug. Restyle allowed; removal only when
-   the owner resolves the underlying question. Verification greps for the exact
-   string "OWNER APPROVAL REQUIRED" (currently 10 across the site).
+5. **Approval flags — REMOVED (owner decision, July 20, 2026).** The site once
+   carried visible `<mark class="approval">OWNER APPROVAL REQUIRED …</mark>`
+   boxes; Ixel had them removed when the site went live on the real domain.
+   Verification now expects ZERO occurrences of "OWNER APPROVAL REQUIRED" in
+   dist. The underlying open questions moved to "Open items" below — they are
+   tracked there, not on-page. The `mark.approval` CSS remains in global.css in
+   case a flag is ever needed again.
 6. **No-JS readability.** All content must be fully visible with JavaScript
    disabled. Motion is applied via a `.js` class on `<html>` (set inline in
    `Base.astro`) and IntersectionObserver — never required. `prefers-reduced-motion`
@@ -133,7 +136,7 @@ npm run build                       # emits dist/
 grep -riE "healing journey|manifest|high.vibe|show(s)? up|transformative|unlock your potential|step into your power|tap into|find your bliss|raise your vibration|journey" dist/ --include="*.html" | wc -l
 # 2. prices (expect only $97 $150 $750 variants)
 node -e 'const fs=require("fs"),p=require("path");const F=[];(function w(d){for(const f of fs.readdirSync(d)){const x=p.join(d,f);fs.statSync(x).isDirectory()?w(x):x.endsWith(".html")&&F.push(x)}})("dist");const s=new Set();for(const f of F)for(const m of fs.readFileSync(f,"utf8").matchAll(/\$[\d,]+/g))s.add(m[0]);console.log([...s])'
-# 3. approval flags (expect >= 9)
+# 3. approval flags (expect 0 — removed by owner decision July 20, 2026)
 grep -ro "OWNER APPROVAL REQUIRED" dist --include="*.html" | wc -l
 # 4. internal links resolve / 5. no file >300KB
 find dist -size +300k | wc -l
@@ -180,16 +183,25 @@ in `astro preview`.
   One price per offer. Founder = "Ixel Madrigal", no "(IX)".
 - July 18: Stripe is the target checkout (connector/dashboard); Stan is legacy.
   IX connected sagradaintegration.com to Hostinger herself.
+- July 20: all on-page OWNER APPROVAL flags removed (site live on real domain).
+  Their open questions live in "Open items" below.
 
 ## Open items (in priority order)
 
 1. IX: complete Stripe "Verify your business" → then build 3 LIVE Payment Links
-   and paste into `STRIPE_CHECKOUT` (flags on offers/story-medicine pages track this).
+   and paste into `STRIPE_CHECKOUT`. Until then the three buy buttons point at
+   legacy Stan products whose names/prices don't match the site ($97 First
+   Signal → Stan "story-rewrite-intensive"; $150 Held → Stan workbook listing;
+   $750 Story Medicine → Stan product at old monthly pricing).
 2. MailerLite setup + IDs into `ML_FORMS` (+ Supabase subscriber import).
 3. Umami ID into `Base.astro`.
-4. Remaining approval flags: SM duration/session count, Held group-call cadence,
-   Sage public timing, founder photo, legal-page review, hello@ mailbox
-   confirmation, science-claims re-affirmation.
+4. Formerly-flagged open questions (no longer shown on-page): Story Medicine
+   duration/session count and container inclusions; Held group-call cadence;
+   Sage public launch-window language; real founder photo for the About
+   monstera panel; privacy/terms legal review (processors must match launch
+   stack); confirm hello@sagradaintegration.com mailbox exists and is monitored
+   (old pages used sagradaintegration@gmail.com); re-affirm the epigenetics
+   "reverse the molecular signature of chronic stress" claim.
 5. After DNS lands: submit sitemap in Search Console/Bing, validate schema at
    validator.schema.org, post-launch smoke test (`../README-DEPLOY.md` §5).
 
