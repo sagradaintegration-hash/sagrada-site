@@ -14,7 +14,7 @@ const schema = JSON.stringify({
       "applicationCategory": "HealthApplication",
       "creator": { "@id": "https://sagradaintegration.com/#org" },
       "url": "https://sagradaintegration.com/sage",
-      "description": "Sage is a body-intelligence companion app by SAGRADA Integration: a daily body-based check-in, a library of guided somatic practices, and a regulated companion for the days between sessions. Built on the Story Medicine™ methodology. Not a meditation app. In development; waitlist open."
+      "description": "Sage is a body-intelligence companion app by SAGRADA Integration: a daily body-based check-in, a library of guided somatic practices, and a regulated companion for the days between sessions. Built on the Story Medicine™ methodology. Not a meditation app. Live now."
     },
     {
       "@type": "FAQPage",
@@ -32,7 +32,7 @@ const schema = JSON.stringify({
         {
           "@type": "Question",
           "name": "When does Sage launch?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Sage is in development now. The waitlist hears first — your waitlist email becomes your account when the app ships." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Sage is live now at sageapp.sagradaintegration.com. Create your account with the email address that holds your place on the waitlist." }
         },
         {
           "@type": "Question",
@@ -46,7 +46,7 @@ const schema = JSON.stringify({
 ---
 <Base
   title="Sage — A Daily Somatic Practice in Your Pocket | SAGRADA"
-  description="Sage: a body-based check-in, a library of guided practices, and a regulated companion for the days between sessions. Join the waitlist."
+  description="Sage: a body-based check-in, a library of guided practices, and a regulated companion for the days between sessions. Live now."
   schema={schema}
 >
 <main>
@@ -66,11 +66,11 @@ const schema = JSON.stringify({
       />
     </div>
     <div class="wrap">
-      <span class="kicker reveal">The App · In Development</span>
+      <span class="kicker reveal">The App · Live</span>
       <h1 class="reveal">Sage</h1>
       <p class="sub reveal">A daily somatic practice in your pocket — a body-based check-in, a library of guided practices, and a regulated companion for the days between sessions.</p>
       <div class="btn-row mt-2 reveal">
-        <a class="btn btn-fire" href="#waitlist" data-cta="sage_hero_waitlist">Join the Waitlist</a>
+        <a class="btn btn-fire" href="https://sageapp.sagradaintegration.com" data-cta="sage_hero_open" rel="noopener">Open Sage</a>
       </div>
     </div>
   </section>
@@ -101,7 +101,6 @@ const schema = JSON.stringify({
           <li class="reveal"><strong>Guided practice library</strong> — somatic practices matched to where your system actually is.</li>
           <li class="reveal"><strong>A regulated companion</strong> — for the days between sessions, not a replacement for them.</li>
         </ul>
-        <p class="mt-2 reveal" style="font-size:0.9rem; opacity:0.8;">In development now. Feature set at launch may differ — the waitlist will hear first, and honestly.</p>
       </div>
     </div>
   </section>
@@ -109,9 +108,10 @@ const schema = JSON.stringify({
   <!-- WAITLIST -->
   <section id="waitlist" class="s-jade">
     <div class="wrap narrow center">
-      <span class="kicker reveal">The Waitlist</span>
-      <h2 class="reveal">Be first in the door.</h2>
-      <p class="mt-2 reveal">Leave your email and you'll hear when Sage opens — and not much before that. Your waitlist email becomes your account when the app ships.</p>
+      <span class="kicker reveal">The App</span>
+      <h2 class="reveal">Sage is open.</h2>
+      <p class="mt-2 reveal">Create your account with the email address that holds your place on the list.</p>
+      <div class="mt-3 reveal"><a class="btn btn-fire" href="https://sageapp.sagradaintegration.com" data-cta="sage_open" rel="noopener">Open Sage</a></div>
       <form class="capture mt-2" data-path="sage" data-ok="Confirmed — you're on the Sage list." style="margin:0 auto; text-align:left;">
         <label for="sage-name">First name (optional)</label>
         <input id="sage-name" type="text" name="name" autocomplete="given-name" />
@@ -139,7 +139,7 @@ const schema = JSON.stringify({
         </details>
         <details>
           <summary>When does Sage launch?</summary>
-          <p>Sage is in development now. The waitlist hears first — your waitlist email becomes your account when the app ships.</p>
+          <p>Sage is live now — <a href="https://sageapp.sagradaintegration.com" rel="noopener">open it here</a>. Create your account with the email address that holds your place on the waitlist.</p>
         </details>
         <details>
           <summary>Does Sage replace sessions?</summary>

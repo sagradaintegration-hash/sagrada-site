@@ -185,6 +185,11 @@ in `astro preview`.
   IX connected sagradaintegration.com to Hostinger herself.
 - July 20: all on-page OWNER APPROVAL flags removed (site live on real domain).
   Their open questions live in "Open items" below.
+- July 22: Sage is LIVE at https://sageapp.sagradaintegration.com (Hostinger web app
+  slot deploying repo sagrada-architect-of-aliveness, main branch). All site Sage
+  CTAs point at the app; waitlist framing replaced with "Sage is open." The
+  sageapp DNS record (A sageapp -> 46.202.197.78, TTL 300) lives in Hostinger's
+  DNS zone for sagradaintegration.com — do not delete it.
 
 ## Open items (in priority order)
 
